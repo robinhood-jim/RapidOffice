@@ -92,7 +92,7 @@ public class WorkSheet {
             for(int i=0;i<prop.getColumnPropList().size();i++){
                 Cell cell=new Cell(workBook, OPCPackage.parseCellType(prop.getColumnPropList().get(i)),new CellAddress(currentRowNum,i+1));
                 cell.setStyle(styles.get(i));
-                if(prop.getColumnPropList().get(i).getColumnType().equals(Const.META_TYPE_FORMULA)){
+                if(prop.getColumnPropList().get(i).getColumnType().equals(Const.CLASSTYPE.FORMULA)){
                     cell.setValue(new Formula(prop.getColumnPropList().get(i).getFormula()));
                 }
                 currentCells[i]=cell;
@@ -105,7 +105,7 @@ public class WorkSheet {
         }
     }
     void writeTitle(XMLWriter w, ExcelSheetProp prop) throws IOException{
-        w.append("<row r=\"").append(currentRowNum).append("\" s=\"1\" >");
+        w.append("<row r=\"").append(currentRowNum).append("\" spans=\"1:").append(prop.getColumnPropList().size()).append("\" s=\"1\" >");
         for(int i=0;i<prop.getColumnPropList().size();i++) {
             ShardingString s1=workBook.addShardingString(prop.getColumnPropList().get(i).getColumnName());
             w.append("<c r=\"").append(CellUtils.colToString(i)).append(currentRowNum).append("\" t=\"s\" s=\""+styles.get(i)+"\">")
@@ -167,15 +167,15 @@ public class WorkSheet {
     }
     void setValue(Cell cell,ExcelColumnProp prop,Object value){
         switch (prop.getColumnType()){
-            case Const.META_TYPE_DECIMAL:
-            case Const.META_TYPE_FLOAT:
-            case Const.META_TYPE_DOUBLE:
+            case DECIMAL:
+            case FLOAT:
+            case DOUBLE:
                 if(NumberUtil.isNumber(value.toString())) {
                     cell.setValue(Double.valueOf(value.toString()));
                 }
                 break;
-            case Const.META_TYPE_BIGINT:
-            case Const.META_TYPE_INTEGER:
+            case LONG:
+            case INTEGER:
                 if(NumberUtil.isNumber(value.toString())){
                     int pos=value.toString().indexOf(".");
                     if(pos!=-1){
@@ -185,8 +185,8 @@ public class WorkSheet {
                     }
                 }
                 break;
-            case Const.META_TYPE_TIMESTAMP:
-            case Const.META_TYPE_DATE:
+            case TIMESTAMP:
+            case DATE:
                 if(LocalDateTime.class.isAssignableFrom(value.getClass())) {
                     cell.setValue(DateUtils.convertDate((LocalDateTime) value));
                 }else if(Date.class.isAssignableFrom(value.getClass())){
@@ -197,7 +197,7 @@ public class WorkSheet {
                     cell.setValue(DateUtils.convertDate(new Timestamp(Long.valueOf(value.toString()))));
                 }
                 break;
-            case Const.META_TYPE_FORMULA:
+            case FORMULA:
                 Formula formula=(Formula) cell.getValue();
                 formula.setExpression(CellUtils.returnFormulaWithPos(prop.getFormula(),currentRowNum));
                 break;
@@ -255,28 +255,28 @@ public class WorkSheet {
     }
 
     String getColumnDefine() throws IOException{
-        return "<cols><col min=\"1\" max=\"1\" customWidth=\"true\"></col></cols>";
+        return "<cols><col min=\"1\" max=\"1\" width=\"15.0\"  customWidth=\"true\"></col></cols>";
     }
     public String getFormatWithType(ExcelColumnProp columnProp){
         Assert.notNull(columnProp,"");
         String numFmtStr;
         switch (columnProp.getColumnType()){
-            case Const.META_TYPE_BIGINT:
-            case Const.META_TYPE_INTEGER:
-            case Const.META_TYPE_BOOLEAN:
+            case LONG:
+            case INTEGER:
+            case BOOLEAN:
                 numFmtStr=ObjectUtils.isEmpty(columnProp.getFormat())?OPCPackage.IMPLICIT_NUM_FMTS.get("1"):columnProp.getFormat();
                 break;
-            case Const.META_TYPE_DECIMAL:
-            case Const.META_TYPE_NUMERIC:
-            case Const.META_TYPE_DOUBLE:
-            case Const.META_TYPE_FLOAT:
+            case DECIMAL:
+            case NUMERIC:
+            case DOUBLE:
+            case FLOAT:
                 numFmtStr=ObjectUtils.isEmpty(columnProp.getFormat())?OPCPackage.IMPLICIT_NUM_FMTS.get("2"):columnProp.getFormat();
                 break;
-            case Const.META_TYPE_DATE:
-            case Const.META_TYPE_TIMESTAMP:
+            case DATE:
+            case TIMESTAMP:
                 numFmtStr=ObjectUtils.isEmpty(columnProp.getFormat())?"yyyy-MM-dd hh:mm:ss":columnProp.getFormat();
                 break;
-            case Const.META_TYPE_FORMULA:
+            case FORMULA:
                 numFmtStr=OPCPackage.IMPLICIT_NUM_FMTS.get("2");
                 break;
             default:

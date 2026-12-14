@@ -105,7 +105,7 @@ abstract class BaseSpliterator<T> implements Spliterator<T> {
             }
             Cell cell = parseCell(trackedColIndex++,false);
             if(needIdentifyColumn && !ObjectUtils.isEmpty(cell.getValue())){
-                prop.addColumnProp(new ExcelColumnProp(cell.getValue().toString(),cell.getValue().toString(), Const.META_TYPE_STRING));
+                prop.addColumnProp(new ExcelColumnProp(cell.getValue().toString(),cell.getValue().toString(), Const.CLASSTYPE.STRING));
             }
         }
         initCells();
@@ -188,28 +188,28 @@ abstract class BaseSpliterator<T> implements Spliterator<T> {
             if(!CollectionUtils.isEmpty(prop.getColumnPropList()) && prop.getColumnPropList().get(column)!=null){
                 ExcelColumnProp columnProp=prop.getColumnPropList().get(column);
                 switch (columnProp.getColumnType()){
-                    case Const.META_TYPE_INTEGER:
+                    case INTEGER:
                         if(tmpVal.contains(".")){
                             int pos=tmpVal.indexOf(".");
                             tmpVal=tmpVal.substring(0,pos);
                         }
                         retObj=Integer.parseInt(tmpVal);
                         break;
-                    case Const.META_TYPE_BIGINT:
+                    case LONG:
                         if(tmpVal.contains(".")){
                             int pos=tmpVal.indexOf(".");
                             tmpVal=tmpVal.substring(0,pos);
                         }
                         retObj=Long.parseLong(tmpVal);
                         break;
-                    case Const.META_TYPE_FLOAT:
+                    case FLOAT:
                         retObj=Float.parseFloat(tmpVal);
                         break;
-                    case Const.META_TYPE_DOUBLE:
-                    case Const.META_TYPE_NUMERIC:
+                    case DOUBLE:
+                    case NUMERIC:
                         retObj=Double.parseDouble(tmpVal);
                         break;
-                    case Const.META_TYPE_TIMESTAMP:
+                    case TIMESTAMP:
                         retObj=DateUtils.getLocalDateTime(Double.valueOf(s),isDate1904,false);
                         break;
                     default:

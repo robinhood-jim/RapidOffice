@@ -52,7 +52,8 @@ public class CellStyle implements IWriteableElements{
     }
     @Override
     public void writeOut(XMLWriter w) throws IOException {
-        w.append("<xf numFmtId=\"").append(valueFormatting).append("\" fontId=\"").append(font).append("\" fillId=\"").append(fill).append("\" borderId=\"").append(border).append("\" xfId=\"0\"");
+        int toFill=fill>0?fill-1:fill;
+        w.append("<xf numFmtId=\"").append(valueFormatting).append("\" fontId=\"").append(font).append("\" fillId=\"").append(toFill).append("\" borderId=\"").append(border).append("\" xfId=\"0\"");
         if (border != 0) {
             w.append(" applyBorder=\"true\"");
         }

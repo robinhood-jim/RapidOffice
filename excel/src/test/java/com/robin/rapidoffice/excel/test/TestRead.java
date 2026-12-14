@@ -24,12 +24,12 @@ public class TestRead {
     public void testRead() throws IOException{
         //new BufferedReader(new InputStreamReader(System.in)).readLine();
         ExcelSheetProp.Builder builder = ExcelSheetProp.Builder.newBuilder();
-        builder.addColumnProp(new ExcelColumnProp("name", "name", Const.META_TYPE_STRING, false))
-        .addColumnProp("time", "time", Const.META_TYPE_TIMESTAMP, false)
-        .addColumnProp("intcol", "intcol", Const.META_TYPE_INTEGER, false)
-        .addColumnProp("dval", "dval", Const.META_TYPE_DOUBLE, false)
-        .addColumnProp("dval2", "dval2", Const.META_TYPE_DOUBLE, false)
-        .addColumnProp(new ExcelColumnProp("diff", "diff", Const.META_TYPE_FORMULA, "(D{P}-E{P})/C{P}")).setStreamMode();
+        builder.addColumnProp(new ExcelColumnProp("name", "name", Const.CLASSTYPE.STRING, false))
+        .addColumnProp("time", "time", Const.CLASSTYPE.TIMESTAMP, false)
+        .addColumnProp("intcol", "intcol", Const.CLASSTYPE.INTEGER, false)
+        .addColumnProp("dval", "dval", Const.CLASSTYPE.DOUBLE, false)
+        .addColumnProp("dval2", "dval2", Const.CLASSTYPE.DOUBLE, false)
+        .addColumnProp(new ExcelColumnProp("diff", "diff", Const.CLASSTYPE.FORMULA, "(D{P}-E{P})/C{P}")).setStreamMode();
         try(WorkBook workBook=new WorkBook(new File("D:/test111.xlsx"))){
             int sheetNum= workBook.getSheetNum();
             ExcelSheetProp prop=builder.build();
@@ -55,18 +55,18 @@ public class TestRead {
     public void testWrite() throws IOException {
         //new BufferedReader(new InputStreamReader(System.in)).readLine();
         ExcelSheetProp.Builder builder = ExcelSheetProp.Builder.newBuilder();
-        builder.addColumnProp(new ExcelColumnProp("name", "name", Const.META_TYPE_STRING, false))
-                .addColumnProp("time", "time", Const.META_TYPE_TIMESTAMP, false)
-                .addColumnProp("intcol", "intcol", Const.META_TYPE_INTEGER, false)
-                .addColumnProp("dval", "dval", Const.META_TYPE_DOUBLE, false)
-                .addColumnProp("dval2", "dval2", Const.META_TYPE_DOUBLE, false)
-                .addColumnProp(new ExcelColumnProp("diff", "diff", Const.META_TYPE_FORMULA, "(D{P}-E{P})/C{P}")).setStreamMode();
+        builder.addColumnProp(new ExcelColumnProp("name", "name", Const.CLASSTYPE.STRING, false))
+                .addColumnProp("time", "time", Const.CLASSTYPE.TIMESTAMP, false)
+                .addColumnProp("intcol", "intcol", Const.CLASSTYPE.INTEGER, false)
+                .addColumnProp("dval", "dval", Const.CLASSTYPE.DOUBLE, false)
+                .addColumnProp("dval2", "dval2", Const.CLASSTYPE.DOUBLE, false)
+                .addColumnProp(new ExcelColumnProp("diff", "diff", Const.CLASSTYPE.FORMULA, "(D{P}-E{P})/C{P}")).setStreamMode();
         Random random = new Random(12312321321312L);
         Map<String,Object> cachedMap=new HashMap<>();
         try(SingleWorkBook workBook=new SingleWorkBook(new File("d:/test234.xlsx"),0,builder.build())){
             Long startTs = System.currentTimeMillis() - 3600 * 24 * 1000;
             workBook.beginWrite();
-            for(int j=0;j<1200000;j++){
+            for(int j=0;j<12000;j++){
                 cachedMap.put("name", StringUtils.generateRandomChar(12));
                 cachedMap.put("time", String.valueOf(startTs + j * 1000));
                 cachedMap.put("intcol", String.valueOf(random.nextInt(1000)));

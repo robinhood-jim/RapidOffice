@@ -56,7 +56,7 @@ public class ShardingStrings implements IWriteableElements {
     @Override
     public void writeOut(XMLWriter writer) throws IOException {
         writer.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n")
-                .append("<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"10\" uniqueCount=\"")
+                .append("<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" count=\"").append(values.size()).append("\" uniqueCount=\"")
         .append(values.size()+"\">\n");
         for(ShardingString value:values){
             writer.append("<si><t>").appendEscaped(value.getValue()).append("</t></si>");

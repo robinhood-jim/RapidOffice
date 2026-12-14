@@ -63,3 +63,15 @@ try(SingleWorkBook workBook=new SingleWorkBook(new File("d:/test111.xlsx"),0,bui
     }
 }
 ```
+
+### docx读取
+```java
+try(Document document=new Document(new File("f:/test123.docx"))){
+            Iterator<IBodyElement> iter=document.openStream().iterator();
+            while(iter.hasNext()){
+                System.out.println(iter.next());
+            }
+        }catch (Exception ex){
+            ex.printStackTrace();
+        }
+```

@@ -5,7 +5,7 @@ RapidOffice
 Rapid micorsoft office document read and write tools
 Read or write large Excel/Word/Powerpoint file without Apache POI,Low JVM cost and fast speed
 Apache POI actor as the most popular tools to manipulate Excel sheets,Although reading from InputStream may flush all content to memory
-For low memory cost read and write,RapidExcel aim to use less Java Objects and more simplify operator to gain more performance and timecost.
+For low memory cost read and write,RapidOffice aim to use less Java Objects and more simplify operator to gain more performance and timecost.
 This tools does not supoort 2003 xls format!
 
 
@@ -66,4 +66,15 @@ try(SingleWorkBook workBook=new SingleWorkBook(new File("d:/test111.xlsx"),0,bui
         workBook.writeRow(cachedMap);
     }
 }
+```
+### read word docx
+```java
+try(Document document=new Document(new File("f:/test123.docx"))){
+            Iterator<IBodyElement> iter=document.openStream().iterator();
+            while(iter.hasNext()){
+                System.out.println(iter.next());
+            }
+        }catch (Exception ex){
+            ex.printStackTrace();
+        }
 ```

@@ -258,18 +258,18 @@ public class OPCPackage implements Closeable {
     public static CellType parseCellType(ExcelColumnProp prop){
         CellType type=CellType.EMPTY;
         switch (prop.getColumnType()){
-            case Const.META_TYPE_BIGINT:
-            case Const.META_TYPE_FLOAT:
-            case Const.META_TYPE_DOUBLE:
-            case Const.META_TYPE_DECIMAL:
-            case Const.META_TYPE_INTEGER:
-            case Const.META_TYPE_TIMESTAMP:
+            case LONG:
+            case FLOAT:
+            case DOUBLE:
+            case DECIMAL:
+            case INTEGER:
+            case TIMESTAMP:
                 type=CellType.NUMBER;
                 break;
-            case Const.META_TYPE_BOOLEAN:
+            case BOOLEAN:
                 type=CellType.BOOLEAN;
                 break;
-            case Const.META_TYPE_FORMULA:
+            case FORMULA:
                 type=CellType.FORMULA;
                 break;
             default:

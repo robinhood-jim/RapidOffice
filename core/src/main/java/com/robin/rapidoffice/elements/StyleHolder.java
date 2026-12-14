@@ -23,7 +23,7 @@ public class StyleHolder implements IWriteableElements {
     private final ConcurrentMap<CellStyle, Integer> styles = new ConcurrentHashMap<>();
     public StyleHolder(){
         mergeCellStyle(0, "0", Font.DEFAULT, Fill.NONE, Border.NONE, null);
-        cacheFill(Fill.DARKGRAY);
+        cacheFill(Fill.GRAY125);
     }
 
     public void replaceDefaultFont(Font font) {
@@ -77,11 +77,11 @@ public class StyleHolder implements IWriteableElements {
         w.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?><styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">");
         writeContent(w, valueFormattings, "numFmts", e -> w.append("<numFmt numFmtId=\"").append(e.getValue()).append("\" formatCode=\"").append(e.getKey()).append("\"/>"));
         writeContent(w, fonts, "fonts", e -> e.getKey().writeOut(w));
-        //writeContent(w, fills, "fills", e -> e.getKey().writeOut(w));
+        writeContent(w, fills, "fills", e -> e.getKey().writeOut(w));
         writeContent(w, borders, "borders", e -> e.getKey().writeOut(w));
         w.append("<cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs>");
         writeContent(w, styles, "cellXfs", e -> e.getKey().writeOut(w));
-
+        w.append("<cellStyles count=\"1\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/></cellStyles>");
         w.append("</styleSheet>");
     }
 }
